@@ -15,7 +15,6 @@ DIFFICULTIES: Dict[str, Tuple[int, int, int]] = {
     "Łatwy (9x9, 10 min)": (9, 9, 10),
     "Średni (16x16, 40 min)": (16, 16, 40),
     "Trudny (16x30, 99 min)": (16, 30, 99),
-    "Maks (20x25, 100 min)": (20, 25, 100),
 }
 
 # Kolory klasycznego Sapera (styl Windows 95/XP)
@@ -39,3 +38,15 @@ NUMBER_COLORS: Dict[int, Tuple[int, int, int]] = {
     7: (0, 0, 0),        # Czarny
     8: (128, 128, 128),  # Szary
 }
+
+
+DEFAULT_REWARDS = {
+    "win": 1.0,       # wygrana (odkrycie wszystkich bezpiecznych pól)
+    "loss": -1.0,     # trafienie na minę
+    "safe": 0.3,      # odkrycie bezpiecznego pola
+    "invalid": -0.5,  # kliknięcie nielegalnego pola (testy bez maskowania)
+    "flag": -0.05,    # postawienie/zdjęcie flagi (tylko gdy allow_flags=True)
+}
+
+
+SEEDS: list[int] = [17, 42, 99]
